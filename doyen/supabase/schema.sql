@@ -1,3 +1,4 @@
+
 create table products(id uuid primary key default gen_random_uuid(),title text not null,fit text default '',descr text default '',
  price int not null default 59,status text not null default 'Available',featured boolean default false,
  stock jsonb not null default '{"S":0,"M":0,"L":0,"XL":0}',images text[] default '{}',created_at timestamptz default now());
