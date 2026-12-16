@@ -1,0 +1,12 @@
+:root{--bg:#0b0b0b;--fg:#f2efe8;--mu:#8d8a82}
+*{box-sizing:border-box}body{margin:0 auto;max-width:560px;padding:0 16px 60px;background:var(--bg);color:var(--fg);font:15px/1.5 Helvetica,Arial,sans-serif}
+h1,h2,h3{font-family:"Courier New",monospace;text-transform:uppercase;letter-spacing:.08em;margin:0}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:2px solid var(--fg)}header b{font:700 22px "Courier New",monospace;letter-spacing:.3em}
+a{color:inherit}.card{border:2px solid var(--fg);margin:14px 0;padding:12px}.img{aspect-ratio:4/5;border:1px solid var(--fg);background:repeating-linear-gradient(135deg,transparent 0 9px,#333 9px 10px);display:flex;align-items:center;justify-content:center;color:var(--mu);font:12px "Courier New",monospace;overflow:hidden}
+.img img{width:100%;height:100%;object-fit:cover}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tag{font:700 11px "Courier New",monospace;border:1px solid var(--fg);padding:2px 6px;text-transform:uppercase}.ok{background:var(--fg);color:var(--bg)}.bad{color:#ff5a4f;border-color:#ff5a4f}
+button{font:700 14px "Courier New",monospace;text-transform:uppercase;background:var(--fg);color:var(--bg);border:2px solid var(--fg);padding:12px 16px;cursor:pointer;width:100%}
+button.sm{width:auto;padding:6px 10px;font-size:12px}button.ghost{background:none;color:var(--fg)}button:disabled{opacity:.3;cursor:not-allowed}
+.sz{width:auto;min-width:50px;background:none;color:var(--fg)}.sz.on{background:var(--fg);color:var(--bg)}.sz:disabled{text-decoration:line-through}
+input,textarea,select{width:100%;font:inherit;background:none;color:var(--fg);border:2px solid var(--fg);padding:10px;margin:4px 0 10px;border-radius:0}
+label{font:11px "Courier New",monospace;text-transform:uppercase;color:var(--mu)}.price{font:700 20px "Courier New",monospace}.mu{color:var(--mu);font-size:13px}.thumb{width:72px;height:72px;object-fit:cover;border:1px solid var(--fg)}
