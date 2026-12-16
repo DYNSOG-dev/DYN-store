@@ -1,3 +1,4 @@
+
 'use client';import {useState,useEffect,useCallback} from 'react';
 const SZ=['S','M','L','XL'],STS=['Available','Pre-Order','Unavailable'];
 const post=async b=>{const r=await fetch('/api/admin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});const j=await r.json();if(!r.ok)alert(j.error);return r.ok};
@@ -31,3 +32,9 @@ export default function Admin(){
   <label>Add image</label><input type="file" accept="image/*" onChange={e=>up(e,p.id)}/>
   <div className="row"><button className="sm" onClick={e=>save(p,e.target)}>Save</button><button className="sm ghost" onClick={()=>act({a:'feature',id:p.id})}>{p.featured?'★ Main drop':'Make main drop'}</button><button className="sm ghost" onClick={()=>confirm('Delete?')&&act({a:'delete',id:p.id})}>Delete</button></div></div>)}
  <button className="ghost" onClick={()=>act({a:'add'})}>+ Add product</button></>}
+import {sb,pub} from '../lib/db';import Shop from './Shop';
+export const dynamic='force-dynamic';
+export default async function Home(){
+ const d=sb(),{data:p}=await d.from('products').select('*').order('created_at'),{data:q}=await d.from('settings').select('value').eq('key','qr').maybeSingle();
+ const products=(p||[]).map(x=>({...x,images:(x.images||[]).map(pub)}));
+ return <Shop products={products} qr={pub(q?.value)}/>}
